@@ -35,6 +35,10 @@ label{font-size:12px;color:var(--muted)}
 .row .del{color:var(--red)}
 .empty{text-align:center;color:var(--muted);padding:20px}
 </style>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1f6feb">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 </head>
 <body>
 <div class="wrap">
@@ -85,6 +89,7 @@ new FormData(e.target).forEach((v,k)=>o[k]=v);
 D[cur].push(o);save();draw();
 });
 draw();
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 </script>
 </body>
 </html>
