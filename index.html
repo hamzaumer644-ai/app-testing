@@ -1,44 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
+<html lang="en"><head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Meetings &amp; Critical Tracker</title>
-<style>
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
---bg:#f5f6f8;--card:#fff;--text:#1c2430;--muted:#6b7686;--line:#e2e6ec;--accent:#1f6feb;--red:#d1342f;--green:#1a7f45}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#12161c;--card:#1b212a;--text:#e8ecf1;--muted:#9aa6b6;--line:#2b3340;--accent:#4c8dff;--red:#ff6b64;--green:#4cc27f;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#12161c;--card:#1b212a;--text:#e8ecf1;--muted:#9aa6b6;--line:#2b3340;--accent:#4c8dff;--red:#ff6b64;--green:#4cc27f;color-scheme:dark}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-.wrap{max-width:720px;margin:0 auto;padding:14px}
-h1{font-size:19px;margin:6px 0 12px}
-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:14px}
-nav button{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:10px;padding:9px 4px;font-size:12.5px;cursor:pointer}
-nav button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
-nav b{display:block;font-size:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}
-form{display:grid;gap:8px}
-input,select,textarea{width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);font:inherit}
-textarea{min-height:80px;resize:vertical}
-label{font-size:12px;color:var(--muted)}
-.add{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:10px;font-weight:600;cursor:pointer}
-.item{border-left:4px solid var(--accent)}
-.item.crit{border-left-color:var(--red)}
-.item.done{opacity:.55;border-left-color:var(--green)}
-.item h3{margin:0 0 4px;font-size:15px}
-.meta{color:var(--muted);font-size:13px}
-.notes{white-space:pre-wrap;margin-top:6px}
-.row{display:flex;gap:8px;margin-top:8px}
-.row button{border:1px solid var(--line);background:none;color:var(--text);border-radius:8px;padding:5px 10px;cursor:pointer;font-size:13px}
-.row .del{color:var(--red)}
-.empty{text-align:center;color:var(--muted);padding:20px}
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Vertical · Project Control</title>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#1f6feb">
+<meta name="theme-color" content="#1f4e79">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 <script>
 window.OneSignalDeferred=window.OneSignalDeferred||[];
@@ -46,65 +15,127 @@ OneSignalDeferred.push(async function(OneSignal){
  await OneSignal.init({appId:"b7d243fe-a240-4968-8504-f51443cf117b",serviceWorkerPath:"app-testing/OneSignalSDKWorker.js",serviceWorkerParam:{scope:"/app-testing/"}});
 });
 </script>
-</head>
-<body>
-<div class="wrap">
-<h1>Meetings &amp; Critical Tracker</h1>
-<button id="nb" class="add" style="width:100%;margin-bottom:12px" type="button">🔔 Notifications on karein</button>
-<nav id="nav"></nav>
-<div class="card"><form id="f"></form></div>
-<div id="list"></div>
-<p class="meta" style="text-align:center">Data is saved on this device’s browser only.</p>
+<style>
+:root{--bg:#f3f5f9;--card:#fff;--text:#14233a;--mut:#6b7788;--line:#e3e8f0;--navy:#1f4e79;--gold:#d4a62a;--red:#d1342f;--green:#1a7f45;--in:#f3f5f9}
+:root[data-theme=dark]{--bg:#0e141c;--card:#17202b;--text:#e8edf3;--mut:#93a0b2;--line:#273243;--navy:#4c8dd6;--red:#ff6b64;--green:#4cc27f;--in:#0e141c;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 Poppins,system-ui,-apple-system,"Segoe UI",sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:3px;background:linear-gradient(90deg,var(--navy),var(--gold));z-index:5}
+.w{max-width:1100px;margin:0 auto;padding:18px 16px 40px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.lg{display:flex;align-items:center;gap:10px}
+.lg b{width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,#f3d98a,var(--gold));display:grid;place-items:center;font:700 20px Georgia,serif;color:#1a2a44}
+.lg span{font-weight:700;letter-spacing:.1em;font-size:13px;display:block}
+.lg small{letter-spacing:.2em;font-size:9px;color:var(--mut)}
+.pill{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:99px;padding:7px 14px;font:600 12px Poppins,sans-serif;cursor:pointer}
+.pill:disabled{opacity:.6}
+.hero{display:flex;justify-content:space-between;align-items:flex-end;margin:22px 0 6px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.badge{display:inline-block;background:#fbf1d3;color:#8a6a0a;border:1px solid #efdca0;border-radius:99px;padding:3px 12px;font:700 10px Poppins,sans-serif;letter-spacing:.12em}
+h1{font-size:26px;font-weight:400;margin:8px 0 2px}h1 b{font-weight:700}
+.mu{color:var(--mut);font-size:12px}
+.clk{border-left:3px solid var(--gold);padding-left:12px;text-align:right}.clk b{font-size:22px;display:block}
+.sec{font:700 11px Poppins,sans-serif;letter-spacing:.16em;color:var(--mut);margin:22px 0 10px;text-transform:uppercase}
+.g{display:grid;gap:12px}.g4{grid-template-columns:repeat(4,1fr)}.g2{grid-template-columns:repeat(2,1fr)}
+@media(max-width:760px){.g4{grid-template-columns:repeat(2,1fr)}.hero{flex-direction:column;align-items:flex-start;gap:10px}.clk{border:0;padding:0;text-align:left}}
+@media(max-width:520px){.g2{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:0 1px 3px rgba(20,35,58,.05)}
+.st{border-top:4px solid var(--navy);cursor:pointer}
+.st em{font-style:normal;font-size:12px;color:var(--mut)}.st b{display:block;font-size:26px;line-height:1.2}.st small{color:var(--mut);font-size:11px}
+.mod{display:flex;gap:12px;align-items:center;cursor:pointer}
+.ic{width:40px;height:40px;border-radius:11px;background:var(--bg);display:grid;place-items:center;font-size:20px;flex:none}
+.mod b{display:block;font-size:14px}.mod small{color:var(--mut);font-size:12px}.mod i{margin-left:auto;color:var(--mut);font-style:normal}
+.rc{display:flex;gap:10px;align-items:center;margin-bottom:8px;cursor:pointer;padding:10px 12px}
+.rc b{font-size:13px}.rc small{color:var(--mut);display:block;font-size:11px}
+.fm{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.fm .full{grid-column:1/-1}
+label{font-size:11px;color:var(--mut)}
+input,textarea,select{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--in);color:var(--text);font:inherit}
+textarea{min-height:80px;resize:vertical}
+.add{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:10px 18px;font:600 13px Poppins,sans-serif;cursor:pointer}
+.it{border-left:4px solid var(--navy);margin-bottom:10px}.it.crit{border-left-color:var(--red)}.it.done{opacity:.55;border-left-color:var(--green)}
+.it h3{margin:0 0 3px;font-size:14px}.nt{white-space:pre-wrap;margin-top:6px}
+.row{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.row button{border:1px solid var(--line);background:none;color:var(--text);border-radius:8px;padding:5px 10px;cursor:pointer;font-size:12px}
+.row .del{color:var(--red)}
+.tt{font-weight:600;font-size:13px;margin-bottom:4px}.tr{display:flex;gap:10px;padding:8px 0;border-top:1px solid var(--line);cursor:pointer;align-items:baseline}.tr b{min-width:64px;font-size:12px;color:var(--navy)}.tr small{color:var(--mut);display:block;font-size:11px}.tag{font-size:9px;font-weight:700;background:var(--red);color:#fff;border-radius:99px;padding:1px 7px;margin-left:6px}
+</style></head>
+<body><div class="w">
+<header>
+<div class="lg"><b>V</b><div><span>THE VERTICAL</span><small>PROJECT CONTROL</small></div></div>
+<div><span id="ub" class="mu"></span> <button class="pill" onclick="go('log')">🕘 Activity</button> <button class="pill" id="nb" type="button">🔔 Notifications</button> <button class="pill" id="tb" type="button">🌙 Dark</button></div>
+</header>
+<div id="app"></div>
 </div>
 <script>
-const S={
-mom:{label:"Minutes",f:[["title","Meeting title","text"],["date","Date","date"],["attendees","Attendees","text"],["notes","Minutes / action points","textarea"]]},
-meet:{label:"Upcoming",f:[["title","Meeting title","text"],["when","Date & time","datetime-local"],["place","Place / link","text"]],sort:"when"},
-issue:{label:"Issues",f:[["title","Critical issue","text"],["site","Site / project","text"],["owner","Owner","text"],["notes","Details","textarea"]],done:"Resolved"},
-pay:{label:"Payments",f:[["title","Party / vendor","text"],["amount","Amount (PKR)","number"],["due","Due date","date"],["notes","Notes","textarea"]],sort:"due",done:"Paid"}
+const $=s=>document.getElementById(s);
+const M={
+mom:{t:"Minutes of Meeting",i:"📝",f:[["title","Meeting title","text"],["meet_date","Date","date"],["attendees","Attendees","text"],["notes","Minutes / action points","textarea"]]},
+meet:{t:"Upcoming Meetings",i:"📅",f:[["title","Meeting title","text"],["when_at","Date & time","datetime-local"],["place","Place / link","text"]],sort:"when_at"},
+issue:{t:"Critical Issues",i:"🚨",f:[["title","Critical issue","text"],["site","Site / project","text"],["owner","Owner","text"],["notes","Details","textarea"]],done:"Resolved"},
+pay:{t:"Critical Payments",i:"💰",f:[["title","Party / vendor","text"],["amount","Amount (PKR)","number"],["due_date","Due date","date"],["notes","Notes","textarea"]],sort:"due_date",done:"Paid"}
 };
-let D={mom:[],meet:[],issue:[],pay:[]},cur="mom";
-try{const r=localStorage.getItem("mtg-app");if(r)D=Object.assign(D,JSON.parse(r))}catch(e){}
-function save(){try{localStorage.setItem("mtg-app",JSON.stringify(D))}catch(e){}}
+const API="https://YOUR-DOMAIN.com/api.php"; // <-- put your Hostinger API link here
+let D={mom:[],meet:[],issue:[],pay:[]},cur=null,U=null,TK=null,ED=null,LOG=[];
+try{TK=localStorage.getItem("tk");U=JSON.parse(localStorage.getItem("usr")||"null")}catch(e){}
+async function api(a,o={}){const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(Object.assign({a,t:TK},o))});const j=await r.json().catch(()=>({}));if(r.status==401&&a!="login"){out();throw new Error(j.error||"Please sign in")}if(!r.ok)throw new Error(j.error||"Server error");return j}
+function out(){TK=U=null;try{localStorage.removeItem("tk");localStorage.removeItem("usr")}catch(e){}draw()}
+async function load(){try{D=await api("list");["issue","pay"].forEach(k=>D[k].forEach(x=>x.done=+x.done));D.meet.forEach(m=>m.when_at=m.when_at&&String(m.when_at).replace(" ","T"));draw()}catch(e){alert(e.message)}}
 const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-function nav(){
-document.getElementById("nav").innerHTML=Object.keys(S).map(k=>{
-const n=D[k].filter(i=>!i.done).length;
-return `<button class="${k===cur?"on":""}" onclick="go('${k}')"><b>${n}</b>${S[k].label}</button>`}).join("");
-}
-function form(){
-const s=S[cur];
-document.getElementById("f").innerHTML=s.f.map(([k,l,t])=>`<div><label>${l}</label>`+(t==="textarea"?`<textarea name="${k}"></textarea>`:`<input name="${k}" type="${t}" ${k==="title"?"required":""}>`)+`</div>`).join("")+`<button class="add" type="submit">+ Add</button>`;
-}
-function list(){
-const s=S[cur];let a=D[cur].slice();
-if(s.sort)a.sort((x,y)=>String(x[s.sort]||"9").localeCompare(String(y[s.sort]||"9")));
-else a.reverse();
-a.sort((x,y)=>(x.done?1:0)-(y.done?1:0));
-document.getElementById("list").innerHTML=a.length?a.map(i=>{
-const meta=s.f.slice(1).filter(([k,,t])=>t!=="textarea"&&i[k]).map(([k,l])=>`${l}: ${esc(k==="amount"?Number(i[k]).toLocaleString():i[k])}`).join(" · ");
-const nt=s.f.find(x=>x[2]==="textarea");
-return `<div class="card item ${cur==="issue"&&!i.done?"crit":""} ${i.done?"done":""}"><h3>${esc(i.title)}</h3><div class="meta">${meta}</div>${nt&&i[nt[0]]?`<div class="notes">${esc(i[nt[0]])}</div>`:""}<div class="row">${s.done?`<button onclick="tg('${i.id}')">${i.done?"Reopen":"Mark "+s.done}</button>`:""}${cur==="meet"&&i.when?`<button onclick="gcal('${i.id}')">📅 Calendar</button><button onclick="ics('${i.id}')">⏰ .ics</button>`:""}<button class="del" onclick="rm('${i.id}')">Delete</button></div></div>`}).join(""):`<div class="empty">Abhi kuch nahi hai.</div>`;
-}
+const fd=(s,t)=>{if(!s)return"";const d=new Date(String(s).replace(" ","T"));return isNaN(d)?esc(s):d.toLocaleString([],t?{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"}:{day:"numeric",month:"short",year:"numeric"})};
+const t0=()=>new Date(new Date().toDateString());
+const ts=x=>new Date(String(x.created_at).replace(" ","T")).getTime()||0;
+const upc=()=>D.meet.filter(m=>m.when_at&&new Date(m.when_at)>=new Date()).sort((a,b)=>a.when_at<b.when_at?-1:1);
+const pend=()=>D.pay.filter(p=>!p.done);
+const over=()=>pend().filter(p=>p.due_date&&new Date(p.due_date)<t0());
+const fm=n=>"Rs "+Number(n).toLocaleString();
+const sum=()=>pend().reduce((a,p)=>a+(+p.amount||0),0);
+const openI=()=>D.issue.filter(x=>!x.done);
+const sub=k=>k=="mom"?D.mom.length+" meetings on record":k=="meet"?upc().length+" upcoming":k=="issue"?openI().length+" open issues":pend().length+" pending · "+fm(sum());
+function home(){
+const h=new Date().getHours(),g=h<12?"MORNING":h<17?"AFTERNOON":"EVENING",u=upc();
+const st=[["mom","Minutes",D.mom.length,"meetings on record"],["meet","Upcoming",u.length,u.length?"next: "+esc(u[0].title):"none scheduled"],["issue","Critical Issues",openI().length,"open"],["pay","Payments Due",pend().length,fm(sum())+(over().length?" · "+over().length+" overdue":"")]];
+const rec=[].concat(...Object.keys(M).map(k=>D[k].map(x=>[k,x]))).sort((a,b)=>ts(b[1])-ts(a[1])).slice(0,8);
+const td=new Date().toDateString(),tm=D.meet.filter(m=>m.when_at&&new Date(m.when_at).toDateString()==td).sort((a,b)=>a.when_at<b.when_at?-1:1),oi=openI().sort((a,b)=>ts(b)-ts(a));
+const today=`<div class="sec">Today</div><div class="g g2"><div class="card"><div class="tt">📅 Meetings today · ${tm.length}</div>${tm.map(m=>`<div class="tr" style="${new Date(m.when_at)<new Date()?"opacity:.5":""}" onclick="go('meet')"><b>${new Date(m.when_at).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"})}</b><div>${esc(m.title)}<small>${esc(m.place||"")}</small></div></div>`).join("")||'<div class="mu">No meetings today.</div>'}</div><div class="card"><div class="tt">🚨 Open issues · ${oi.length}</div>${oi.slice(0,5).map(x=>`<div class="tr" onclick="go('issue')"><div>${esc(x.title)}${new Date(ts(x)).toDateString()==td?'<span class="tag">NEW</span>':""}<small>${esc([x.site,x.owner].filter(Boolean).join(" · "))}</small></div></div>`).join("")||'<div class="mu">No open issues.</div>'}${oi.length>5?'<div class="mu" style="margin-top:6px">+'+(oi.length-5)+' more</div>':""}</div></div>`;
+return `<div class="hero"><div><span class="badge">GOOD ${g}</span><h1>Welcome, <b>Team</b></h1><div class="mu">${new Date().toLocaleDateString([],{weekday:"long",day:"2-digit",month:"long",year:"numeric"})}</div></div><div class="clk"><b id="ck"></b></div></div>
+${today}<div class="sec">Dashboard</div><div class="g g4">${st.map(s=>`<div class="card st" onclick="go('${s[0]}')"><em>${s[1]}</em><b>${s[2]}</b><small>${s[3]}</small></div>`).join("")}</div>
+<div class="sec">Modules</div><div class="g g2">${Object.keys(M).map(k=>`<div class="card mod" onclick="go('${k}')"><div class="ic">${M[k].i}</div><div><b>${M[k].t}</b><small>${sub(k)}</small></div><i>›</i></div>`).join("")}</div>
+<div class="sec">Recent entries</div>${rec.map(([k,x])=>`<div class="card rc" onclick="go('${k}')"><div class="ic">${M[k].i}</div><div><b>${esc(x.title)}</b><small>${M[k].t}${x.when_at?" · "+fd(x.when_at,1):x.due_date?" · due "+fd(x.due_date):x.meet_date?" · "+fd(x.meet_date):""}${x.done?" · ✔ done":""}</small></div></div>`).join("")||'<div class="card mu" style="text-align:center">No entries yet. Open a module above to add one.</div>'}`}
+function item(i){
+const s=M[cur],ov=cur=="pay"&&!i.done&&i.due_date&&new Date(i.due_date)<t0();
+const meta=s.f.slice(1).filter(([k,,t])=>t!="textarea"&&i[k]).map(([k,l,t])=>l+": "+(t=="date"?fd(i[k]):t=="datetime-local"?fd(i[k],1):k=="amount"?fm(i[k]):esc(i[k]))).join(" · ");
+const nt=s.f.find(x=>x[2]=="textarea");
+return `<div class="card it ${(cur=="issue"&&!i.done)||ov?"crit":""} ${i.done?"done":""}"><h3>${esc(i.title)}</h3><div class="mu">${meta}${ov?" · <b style='color:var(--red)'>OVERDUE</b>":""}</div><div class="mu" style="font-size:11px;margin-top:4px">Added by ${esc(i.created_by)} · ${fd(i.created_at,1)}${i.updated_by?` · Edited by ${esc(i.updated_by)} · ${fd(i.updated_at,1)}`:""}</div>${nt&&i[nt[0]]?`<div class="nt">${esc(i[nt[0]])}</div>`:""}<div class="row">${s.done?`<button onclick="tg('${i.id}')">${i.done?"Reopen":"Mark "+s.done}</button>`:""}${cur=="meet"&&i.when_at?`<button onclick="gcal('${i.id}')">📅 Calendar</button><button onclick="ics('${i.id}')">⏰ .ics</button>`:""}<button onclick="ed('${i.id}')">Edit</button><button class="del" onclick="rm('${i.id}')">Delete</button></div></div>`}
+function mod(){
+const s=M[cur];let a=D[cur].slice();const E=ED?D[cur].find(x=>x.id==ED):null,pv=(k,t)=>{let v=E?E[k]:"";if(v==null)return"";return t=="datetime-local"?String(v).replace(" ","T").slice(0,16):v};
+if(s.sort)a.sort((x,y)=>String(x[s.sort]||"9").localeCompare(String(y[s.sort]||"9")));else a.reverse();
+a.sort((x,y)=>!!x.done-!!y.done);
+return `<div style="margin-top:18px"><button class="pill" onclick="go(null)">‹ Dashboard</button></div><div class="sec">${s.i} ${s.t} · ${sub(cur)}</div>
+<div class="card"><form id="f" class="fm">${s.f.map(([k,l,t])=>`<div class="${t=="textarea"?"full":""}"><label>${l}</label>${t=="textarea"?`<textarea name="${k}">${esc(pv(k,t))}</textarea>`:`<input name="${k}" type="${t}" value="${esc(pv(k,t))}" ${k=="title"?"required":""}>`}</div>`).join("")}<div class="full"><button class="add" type="submit">${E?"Save changes":"+ Add entry"}</button>${E?' <button class="pill" type="button" onclick="ed(null)">Cancel</button>':""}</div></form></div>
+<div class="sec">Entries · ${a.length}</div>${a.map(item).join("")||'<div class="card mu" style="text-align:center">Nothing here yet.</div>'}`}
+function draw(){$("app").innerHTML=!TK?login():cur=="log"?logv():cur?mod():home();tick();$("ub").innerHTML=U?esc(U.full_name||U.username)+' <button class="pill" onclick="out()">Logout</button>':""}
+async function go(k){cur=k;ED=null;if(k=="log"){try{LOG=(await api("log")).log}catch(e){}}draw();scrollTo(0,0)}
+async function tg(id){const i=D[cur].find(x=>x.id==id);try{await api("upd",{k:cur,id,d:{done:i.done?0:1}});await load()}catch(e){alert(e.message)}}
+async function rm(id){if(!confirm("Delete this entry?"))return;try{await api("del",{k:cur,id});await load()}catch(e){alert(e.message)}}
+function ed(id){ED=id;draw();if(id)scrollTo(0,0)}
+function login(){return `<div class="card" style="max-width:340px;margin:60px auto"><div class="tt" style="font-size:16px">Sign in</div><form id="lf" class="fm" style="grid-template-columns:1fr"><div><label>Username</label><input name="username" required autocapitalize="none"></div><div><label>Password</label><input name="password" type="password" required></div><button class="add" type="submit">Sign in</button></form></div>`}
+function logv(){return `<div style="margin-top:18px"><button class="pill" onclick="go(null)">‹ Dashboard</button></div><div class="sec">🕘 Activity log</div>${LOG.map(l=>`<div class="card rc" style="cursor:default"><div><b>${esc(l.username)} ${esc(l.action)} · ${esc(l.tbl)}</b><small>${esc(l.details||"")} · ${fd(l.created_at,1)}</small></div></div>`).join("")||'<div class="card mu">No activity yet.</div>'}${U&&U.role=="admin"?`<div class="sec">Add user</div><div class="card"><form id="uf" class="fm"><div><label>Username</label><input name="username" required autocapitalize="none"></div><div><label>Full name</label><input name="full_name"></div><div><label>Password (min 6)</label><input name="password" type="password" required></div><div><label>Role</label><select name="role"><option value="user">User</option><option value="admin">Admin</option></select></div><div class="full"><button class="add" type="submit">Create user</button></div></form></div>`:""}`}
+function tick(){const c=$("ck");if(c)c.textContent=new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})}
+setInterval(tick,30000);
+$("app").addEventListener("submit",async e=>{e.preventDefault();const d={};new FormData(e.target).forEach((v,k)=>d[k]=v);try{
+if(e.target.id=="lf"){const r=await api("login",d);TK=r.token;U=r.user;try{localStorage.setItem("tk",TK);localStorage.setItem("usr",JSON.stringify(U))}catch(x){}OneSignalDeferred.push(OS=>OS.login(U.username));await load();return}
+if(e.target.id=="uf"){await api("adduser",d);e.target.reset();alert("User created");return}
+await api(ED?"upd":"add",{k:cur,id:ED,d});ED=null;await load()}catch(x){alert(x.message)}});
 const fmt=d=>d.toISOString().replace(/[-:]/g,"").split(".")[0]+"Z";
-function ev(id){const i=D.meet.find(x=>x.id===id);if(!i||!i.when)return null;const s=new Date(i.when);return{i,s,e:new Date(s.getTime()+3600000)}}
+function ev(id){const i=D.meet.find(x=>x.id==id);if(!i||!i.when_at)return null;const s=new Date(i.when_at);return{i,s,e:new Date(s.getTime()+3600000)}}
 function gcal(id){const o=ev(id);if(!o)return;window.open("https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(o.i.title)+"&dates="+fmt(o.s)+"/"+fmt(o.e)+"&location="+encodeURIComponent(o.i.place||""),"_blank")}
 function ics(id){const o=ev(id);if(!o)return;const x=t=>String(t||"").replace(/([,;\\])/g,"\\$1");
 const L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Tracker//EN","BEGIN:VEVENT","UID:"+id+"@tracker","DTSTAMP:"+fmt(new Date()),"DTSTART:"+fmt(o.s),"DTEND:"+fmt(o.e),"SUMMARY:"+x(o.i.title),"LOCATION:"+x(o.i.place),"BEGIN:VALARM","TRIGGER:-P1D","ACTION:DISPLAY","DESCRIPTION:Meeting tomorrow","END:VALARM","END:VEVENT","END:VCALENDAR"];
 const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([L.join("\r\n")],{type:"text/calendar"}));a.download="meeting.ics";document.body.appendChild(a);a.click();a.remove()}
-function go(k){cur=k;draw()}
-function tg(id){const i=D[cur].find(x=>x.id===id);if(i){i.done=!i.done;save();draw()}}
-function rm(id){D[cur]=D[cur].filter(x=>x.id!==id);save();draw()}
-function draw(){nav();form();list()}
-document.getElementById("f").addEventListener("submit",e=>{
-e.preventDefault();
-const o={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),done:false};
-new FormData(e.target).forEach((v,k)=>o[k]=v);
-D[cur].push(o);save();draw();
-});
-function nbUpd(OS){const nb=document.getElementById("nb");const on=OS.Notifications.permission;nb.textContent=on?"🔔 Notifications on hain":"🔔 Notifications on karein";nb.disabled=!!on;nb.style.opacity=on?".6":"1"}
-OneSignalDeferred.push(function(OS){nbUpd(OS);document.getElementById("nb").onclick=async()=>{try{await OS.Notifications.requestPermission()}catch(e){}nbUpd(OS)};OS.Notifications.addEventListener("permissionChange",()=>nbUpd(OS))});
-draw();
-</script>
-</body>
-</html>
+function th(v){document.documentElement.dataset.theme=v;try{localStorage.setItem("th",v)}catch(e){}$("tb").textContent=v=="dark"?"☀ Light":"🌙 Dark"}
+let sv;try{sv=localStorage.getItem("th")}catch(e){}
+th(sv||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"));
+$("tb").onclick=()=>th(document.documentElement.dataset.theme=="dark"?"light":"dark");
+function nbUpd(OS){const on=OS.Notifications.permission,b=$("nb");b.textContent=on?"🔔 On":"🔔 Notifications";b.disabled=!!on}
+OneSignalDeferred.push(function(OS){nbUpd(OS);$("nb").onclick=async()=>{try{await OS.Notifications.requestPermission()}catch(e){}nbUpd(OS)};OS.Notifications.addEventListener("permissionChange",()=>nbUpd(OS))});
+draw();if(TK)load();
+</script></body></html>
